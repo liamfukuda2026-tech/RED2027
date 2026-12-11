@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template Ubatubareage 1</title>
+<!--
+=====================================================================
+ TEMPLATE UBATUBAREAGE 1 · carrossel 3:4 (1080 × 1440) para Instagram
+=====================================================================
+ COMO USAR
+ 1. Edite SOMENTE os blocos CONFIG e SLIDES, dentro do bloco de conteúdo (script "conteudo").
+ 2. Cada slide escolhe um "tipo" (layout fixo). Troque textos e imagens à vontade.
+ 3. Pode adicionar, remover ou reordenar slides. Recomendado: 7 a 10.
+ 4. Abra o arquivo no navegador e use "Baixar todos (.zip)" para gerar 1.png, 2.png...
+
+ FORMATAÇÃO DOS TEXTOS
+   *palavra*   = destaque em laranja (nos slides laranja, vira branco)
+   **palavra** = negrito
+   \n          = quebra de linha forçada (ex.: "Por onde você\nvai *sair\nde casa?*")
+   Textos de título são escritos normalmente; o layout já põe em CAIXA ALTA.
+
+ IMAGENS
+   imagem: "fotos/arquivo.jpg"  (caminho relativo), uma URL https, ou "" (vazio).
+   Vazio = bloco cinza com o texto de "rotulo" (para lembrar qual foto entra).
+   posicao: enquadramento da foto, ex.: "center", "center 30%", "left center".
+
+ TIPOS DE SLIDE (layouts)
+   capa          foto em tela cheia, etiqueta, título com destaque, subtítulo, logo, "ARRASTA →"
+   laranja       fundo laranja: número grande opcional, título, foto, texto, ponte
+   escuro        fundo preto: título laranja, foto, texto, frase forte, ponte
+   lista         fundo claro: título + 2 a 4 itens (termo + explicação), ponte
+   linhaDoTempo  foto de fundo escurecida: título + 2 a 3 datas, frase forte
+   perguntas     fundo preto: título + 3 a 5 perguntas numeradas + "SALVE ESTE SLIDE"
+   opiniao       fundo claro: título + citação com barra laranja + foto, ponte
+   cta           foto em tela cheia: etiqueta, pergunta final, chamada para comentar
+   oferta        fundo claro: título, 3 itens, alerta escuro, cartão do perfil, chamada
+
+ LIMITES (para não estourar o slide)
+   título: até ~14 palavras · texto: até ~40 palavras · ponte: até ~7 palavras
+   Se um slide estourar, ele aparece com borda vermelha e o aviso "TEXTO LONGO DEMAIS".
+   Corrija encurtando o texto. NÃO mude tamanhos de fonte, cores ou margens.
+
+ O QUE NÃO PODE MUDAR (identidade visual)
+   cores (laranja #F0360A, preto #0E0E10, claro #F4F2EE), fontes (Anton + Inter Tight),
+   proporção 3:4, barra superior, logo, estilo das etiquetas e das pontes.
+=====================================================================
+-->
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5.0.8/400.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.0.20/500.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.0.20/700.css">
+<style>
+:root{--or:#F0360A;--dk:#0E0E10;--lt:#F4F2EE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1a1a1f;color:#f2f2f2;font:16px/1.5 "Inter Tight",system-ui,sans-serif}
+header{padding:20px max(5vw,16px) 8px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
+header h1{font-size:20px;margin:0}header p{margin:0;color:#9a9aa3;font-size:14px}
+.btn{min-height:44px;border-radius:22px;border:1px solid #444;background:#26262c;color:#fff;font:600 15px "Inter Tight",sans-serif;padding:0 18px;cursor:pointer}
+.btn.main{background:var(--or);border-color:var(--or)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(5vw,16px) 24px}
+.slot{flex:0 0 min(86vw,460px);scroll-snap-align:center;display:flex;flex-direction:column;gap:8px}
+.slot .tools{display:flex;justify-content:space-between;align-items:center;color:#9a9aa3;font-size:13px}
+.slot .tools button{min-height:32px;font-size:13px;padding:0 12px}
+.slide{container-type:inline-size;aspect-ratio:3/4;position:relative;overflow:hidden;background:#000;--u:calc(100cqw/1080)}
+.s{position:absolute;inset:0;padding:calc(48*var(--u)) calc(64*var(--u));display:flex;flex-direction:column}
+.orange{background:var(--or);color:#111}.dark{background:var(--dk);color:#fff}.light{background:var(--lt);color:#111}.full{color:#fff}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;font:700 calc(22*var(--u))/1 "Inter Tight",sans-serif;letter-spacing:.04em;margin-bottom:calc(36*var(--u));flex:none}
+.hl{color:var(--or)}.orange .hl{color:#fff}
+.hd{font:400 calc(74*var(--u))/.98 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 calc(30*var(--u));flex:none}
+.orange .hd{color:#111}.dark .hd,.light .hd{color:var(--or)}.full .hd{color:var(--or)}
+.dark .hd .hl,.light .hd .hl{color:#111}.dark .hd .hl{color:#fff}
+.big{font:400 calc(230*var(--u))/.85 Anton,Impact,sans-serif;margin:0 0 calc(10*var(--u));flex:none}
+.bd{font:700 calc(44*var(--u))/1.18 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0 0 calc(16*var(--u));flex:none}
+.dark .bd,.full .bd{font-weight:500}.dark .bd b,.full .bd b,.bd.forte{font-weight:700}
+.ph{position:relative;flex:1 1 0;min-height:calc(240*var(--u));margin:0 0 calc(30*var(--u));background:#2b2b30;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rot{position:absolute;left:calc(14*var(--u));bottom:calc(12*var(--u));font-size:calc(19*var(--u));background:#000a;color:#fff;padding:calc(4*var(--u)) calc(10*var(--u))}
+.ph .vazio{position:absolute;inset:0;display:grid;place-items:center;color:#aaa;font:700 calc(26*var(--u)) "Inter Tight",sans-serif;text-align:center;padding:calc(30*var(--u))}
+.src{margin:0;font-size:calc(20*var(--u));opacity:.75;flex:none}
+.ponte{font:700 calc(40*var(--u))/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:auto 0 calc(18*var(--u));flex:none}
+.orange .ponte{color:#fff}.dark .ponte,.light .ponte{color:var(--or)}
+.sp{margin-top:auto}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgvazio{position:absolute;inset:0;background:#24262c;display:grid;place-items:start center;padding-top:calc(140*var(--u));color:#888;font:700 calc(26*var(--u)) "Inter Tight",sans-serif}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#0006 0%,#0000 25%,#0000 40%,#000c 70%,#000 100%)}
+.shade2{position:absolute;inset:0;background:#000a}
+.mid{position:relative;margin-top:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.over{position:relative;margin-top:auto}
+.pill{background:var(--or);color:#fff;border-radius:999px;padding:calc(14*var(--u)) calc(34*var(--u));font:700 calc(30*var(--u))/1 "Inter Tight",sans-serif;letter-spacing:.03em;text-transform:uppercase;margin:0 0 calc(28*var(--u))}
+.cap{font:400 calc(150*var(--u))/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 calc(28*var(--u));color:#fff}
+.cta .cap{font-size:calc(116*var(--u));line-height:.95}
+.quote{font:700 calc(34*var(--u))/1.2 "Inter Tight",sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 calc(30*var(--u))}
+.rodape{display:flex;justify-content:space-between;align-items:center;width:100%}
+.brand{display:flex;align-items:center;gap:calc(16*var(--u));font:700 calc(30*var(--u)) "Inter Tight",sans-serif}
+.brand img{width:calc(60*var(--u));height:calc(60*var(--u));border-radius:50%}
+.arrasta{font:700 calc(28*var(--u)) "Inter Tight",sans-serif;letter-spacing:.06em}
+.cred{color:#fff;margin:calc(14*var(--u)) 0 0;font-size:calc(17*var(--u));opacity:.75}
+.gl{list-style:none;margin:0 0 calc(24*var(--u));padding:0;display:flex;flex-direction:column;gap:calc(34*var(--u));flex:none}
+.gl li{border-left:calc(10*var(--u)) solid var(--or);padding-left:calc(26*var(--u))}
+.gl b{display:block;font:400 calc(60*var(--u))/1 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:calc(8*var(--u))}
+.gl span{display:block;font:700 calc(42*var(--u))/1.18 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.tl{display:flex;flex-direction:column;gap:calc(22*var(--u));margin:0 0 calc(30*var(--u))}
+.tl div{display:flex;gap:calc(24*var(--u));align-items:baseline}
+.tl em{font:400 calc(40*var(--u))/1 Anton,Impact,sans-serif;font-style:normal;color:var(--or);flex:none;width:calc(230*var(--u));text-transform:uppercase}
+.tl span{font:700 calc(40*var(--u))/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.ql{counter-reset:q;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(40*var(--u));flex:none}
+.ql li{counter-increment:q;display:flex;gap:calc(22*var(--u));align-items:baseline;font:700 calc(50*var(--u))/1.16 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.ql li::before{content:counter(q);flex:none;width:calc(52*var(--u));height:calc(52*var(--u));border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:400 calc(30*var(--u))/1 Anton,Impact,sans-serif;transform:translateY(calc(6*var(--u)))}
+.salve{margin:auto 0 0;display:flex;align-items:center;gap:calc(24*var(--u))}
+.salve .pill{margin:0}.salve .ponte{margin:0;color:#fff}
+.read{font:700 calc(50*var(--u))/1.14 "Inter Tight",sans-serif;letter-spacing:-.03em;border-left:calc(10*var(--u)) solid var(--or);padding-left:calc(28*var(--u));margin:0 0 calc(32*var(--u));flex:none}
+.alert{background:var(--dk);color:#fff;border-radius:calc(14*var(--u));padding:calc(26*var(--u)) calc(30*var(--u));font:700 calc(36*var(--u))/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 calc(30*var(--u));flex:none}
+.card{display:flex;align-items:center;gap:calc(26*var(--u));background:#fff;border-radius:calc(18*var(--u));padding:calc(24*var(--u)) calc(28*var(--u));margin:0 0 calc(30*var(--u));flex:none}
+.card img{width:calc(110*var(--u));height:calc(110*var(--u));border-radius:50%;flex:none}
+.card b{display:block;font:700 calc(38*var(--u))/1.1 "Inter Tight",sans-serif;color:#111}
+.card span{display:block;font:500 calc(28*var(--u))/1.25 "Inter Tight",sans-serif;color:#555;margin-top:calc(6*var(--u))}
+.chamada{margin:auto 0 0;font:700 calc(42*var(--u))/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:calc(4*var(--u));text-underline-offset:calc(8*var(--u));flex:none}
+.oferta .gl b{font-size:calc(56*var(--u))}.oferta .gl span{font-size:calc(38*var(--u))}
+.oferta .hd .hl{color:var(--or)}
+.estourou{outline:4px solid #ff2d2d}
+.aviso{position:absolute;z-index:9;top:8px;left:8px;background:#ff2d2d;color:#fff;font:700 12px "Inter Tight",sans-serif;padding:4px 8px;border-radius:4px}
+</style></head><body>
+<header><h1 id="titulo">Template Ubatubareage 1</h1>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" id="zip">Baixar todos (.zip)</button></div></header>
+<div class="rail" id="rail"></div>
+
+<script id="conteudo">
+/* ============ EDITE DAQUI ============ */
+const CONFIG = {
+  nomeDoPost: "Duplicação da Rio-Santos",
+  categoria: "ANÁLISE",            // aparece no canto superior esquerdo
+  marca: "UBATUBAREAGE",
+  direitos: "©COPYRIGHT 2026",
+  arroba: "@ubatubareage",
+  logo: "data:image/jpeg;base64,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"
+};
+
+const SLIDES = [
+  { tipo: "capa",
+    imagem: "", posicao: "center", rotulo: "Foto aérea da estrada cortando o bairro",
+    etiqueta: "Duplicação da Rio-Santos",
+    titulo: "Por onde você\nvai *sair\nde casa?*",
+    subtitulo: "45 km de obra. O que muda sua vida é o retorno.",
+    credito: "Foto: Clube Candeias" },
+
+  { tipo: "laranja",
+    numero: "45 KM",
+    titulo: "R$ 3 bilhões. Da Massaguaçu, em Caraguá, até o trevo da Oswaldo Cruz.",
+    imagem: "", posicao: "center", rotulo: "Maquete eletrônica do projeto",
+    texto: "Parceria público-privada, com túnel de mais de 3 km, ciclovia e passarelas. Isso todo mundo já mostrou.",
+    ponte: "O que ninguém mostrou é outra coisa →",
+    fonte: "Governo de SP, via Gazeta SP, Diário do Litoral e DGABC. Imagem: Concessionária Tamoios / Divulgação." },
+
+  { tipo: "escuro",
+    titulo: "O que ninguém mostrou ainda: o mapa dos acessos.",
+    imagem: "", posicao: "center", rotulo: "A SP-55 hoje: pista simples entre o mar e a mata",
+    texto: "O projeto fala em **marginais nos dois sentidos**, **retornos planejados** e, da Maranduba em direção ao centro, **travessias subterrâneas**.",
+    forte: "Parece técnico. Mas decide por onde você entra e sai de casa.",
+    ponte: "Na prática, quer dizer isto →",
+    fonte: "Garagem360; Terra Brasil Notícias; DGABC, 2026. Foto: Prefeitura de Ubatuba." },
+
+  { tipo: "lista",
+    titulo: "Traduzindo o projeto para a sua rua.",
+    itens: [
+      { termo: "Retorno planejado", texto: "O retorno que você usa hoje pode mudar de lugar." },
+      { termo: "Marginal", texto: "Sua rua pode não sair mais direto na pista. E o comércio da beira perde quem passa." },
+      { termo: "Canteiro central", texto: "Atravessar a pé acaba. Sem passarela perto da escola e do ponto, o pedestre fica ilhado." },
+      { termo: "Faixa de domínio", texto: "Casa, muro e comércio na margem podem ter que sair." }
+    ],
+    ponte: "E do lado do Rio, isso já começou →",
+    fonte: "Análise Ubatuba Reage sobre o projeto divulgado." },
+
+  { tipo: "linhaDoTempo",
+    imagem: "", posicao: "center", rotulo: "Foto de fundo: audiência pública",
+    titulo: "Quer saber o que vem depois? Olha o lado do Rio.",
+    itens: [
+      { quando: "Jun–jul 2026", texto: "Ibama faz audiências em Mangaratiba e Angra." },
+      { quando: "Out–nov 2026", texto: "Concessionária abre plantões para explicar a desocupação da faixa de domínio." }
+    ],
+    forte: "Primeiro a audiência. Depois o plantão da desocupação.",
+    fonte: "RioSP/Motiva; Correio da Manhã, 2026. Lá a concessão é federal; aqui, estadual. Foto: Costa Verde TV." },
+
+  { tipo: "laranja",
+    numero: "",
+    titulo: "Hoje o traçado é proposta. Depois de aprovado, mudar custa caro.",
+    imagem: "", posicao: "center 60%", rotulo: "Fila a caminho de Ubatuba",
+    texto: "Com licença ambiental e contrato assinado, cada mudança vira aditivo, reequilíbrio e processo. Não é impossível. Mas é lento e raro.",
+    forte: "A hora de o bairro falar é antes.",
+    ponte: "Anota o que perguntar →",
+    fonte: "Análise Ubatuba Reage. Foto: Rádio Costa Azul FM." },
+
+  { tipo: "perguntas",
+    titulo: "Leve estas perguntas para a reunião do seu bairro.",
+    itens: [
+      "Onde fica o acesso ao meu bairro? E o retorno mais perto?",
+      "Tem passarela perto da escola, do posto e do ponto?",
+      "Quais imóveis estão na faixa de domínio? Qual a indenização?",
+      "Quando é a audiência pública em Ubatuba, e em que horário?",
+      "Vai ter reunião bairro a bairro, com o mapa na mesa?"
+    ],
+    ponte: "E veja o que a gente acha →" },
+
+  { tipo: "opiniao",
+    titulo: "Uma estrada para quem passa não pode esquecer quem fica.",
+    citacao: "A duplicação pode salvar vidas. Mas se resolve a vida do turista e complica a do morador, é problema trocado de lugar.",
+    imagem: "", posicao: "center 55%", rotulo: "Ponto de ônibus na beira da pista",
+    ponte: "Agora é com você →",
+    fonte: "Análise Ubatuba Reage. Foto: Correr é Meu Destino." },
+
+  { tipo: "cta",
+    imagem: "", posicao: "40% center", rotulo: "Mesma foto do bairro (fecha o ciclo)",
+    etiqueta: "Você que mora na beira da Rio-Santos",
+    titulo: "Qual acesso o seu bairro não pode perder?",
+    subtitulo: "Comenta com o nome do bairro. E manda no grupo da rua.",
+    credito: "Foto: Francisco Trevisan / UBA24" },
+
+  { tipo: "oferta",
+    categoria: "INDICAÇÕES",
+    titulo: "Vai vir para Ubatuba? Pensa em *comprar um imóvel?*",
+    subtitulo: "Antes, fale direto com quem mora aqui.",
+    itens: [
+      { termo: "Roteiro sob medida", texto: "Praias, trilhas e passeios para o seu tipo de viagem." },
+      { termo: "Onde ficar e comer", texto: "Indicações de quem vive aqui." },
+      { termo: "Imóveis e bairros", texto: "Como é viver em cada bairro, antes de alugar ou comprar." }
+    ],
+    alerta: "Imóvel na beira da Rio-Santos? *Pergunte pra gente antes de fechar negócio.*",
+    cartaoNome: "Ubatuba Reage",
+    cartaoTexto: "Indicações direto no seu direct",
+    chamada: "Comenta *“UBATUBA”* que a gente te manda no direct o que você precisa." }
+];
+/* ============ ATÉ AQUI ============ */
+</script>
+
+<script>
+const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const f=t=>esc(t).replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/\*([\s\S]+?)\*/g,'<span class="hl">$1</span>').replace(/\n/g,'<br>');
+const barra=(s)=>`<div class="top"><span>${esc(s.categoria||CONFIG.categoria)}</span><span>${esc(CONFIG.marca)}</span><span>${esc(CONFIG.direitos)}</span></div>`;
+const ph=s=>`<div class="ph">${s.imagem?`<img src="${esc(s.imagem)}" alt="${esc(s.rotulo)}" style="object-position:${esc(s.posicao||'center')}">`:`<div class="vazio">FOTO: ${esc(s.rotulo||'inserir imagem')}</div>`}${s.imagem&&s.rotulo?`<span class="rot">${esc(s.rotulo)}</span>`:''}</div>`;
+const bg=s=>s.imagem?`<img class="bg" src="${esc(s.imagem)}" alt="${esc(s.rotulo)}" style="object-position:${esc(s.posicao||'center')}">`:`<div class="bgvazio">FOTO DE FUNDO: ${esc(s.rotulo||'inserir imagem')}</div>`;
+const fim=s=>(s.ponte?`<p class="ponte">${f(s.ponte)}</p>`:'<div class="sp"></div>')+(s.fonte?`<p class="src">${f(s.fonte)}</p>`:'');
+const L={
+ capa:s=>`<div class="s full">${bg(s)}<div class="shade"></div>${barra(s)}<div class="mid">${s.etiqueta?`<div class="pill">${f(s.etiqueta)}</div>`:''}<h2 class="cap">${f(s.titulo)}</h2>${s.subtitulo?`<p class="quote">${f(s.subtitulo)}</p>`:''}<div class="rodape"><div class="brand"><img src="${CONFIG.logo}" alt="Logo"><span>${esc(CONFIG.arroba.toUpperCase())}</span></div><span class="arrasta">ARRASTA →</span></div>${s.credito?`<p class="cred">${esc(s.credito)}</p>`:''}</div></div>`,
+ laranja:s=>`<div class="s orange">${barra(s)}${s.numero?`<p class="big">${f(s.numero)}</p>`:''}<h2 class="hd">${f(s.titulo)}</h2>${ph(s)}${s.texto?`<p class="bd">${f(s.texto)}</p>`:''}${s.forte?`<p class="bd forte">${f(s.forte)}</p>`:''}${fim(s)}</div>`,
+ escuro:s=>`<div class="s dark">${barra(s)}<h2 class="hd">${f(s.titulo)}</h2>${ph(s)}${s.texto?`<p class="bd">${f(s.texto)}</p>`:''}${s.forte?`<p class="bd forte">${f(s.forte)}</p>`:''}${fim(s)}</div>`,
+ lista:s=>`<div class="s light">${barra(s)}<h2 class="hd">${f(s.titulo)}</h2><ul class="gl">${(s.itens||[]).map(i=>`<li><b>${f(i.termo)}</b><span>${f(i.texto)}</span></li>`).join('')}</ul>${fim(s)}</div>`,
+ linhaDoTempo:s=>`<div class="s full">${bg(s)}<div class="shade2"></div>${barra(s)}<div class="over"><h2 class="hd">${f(s.titulo)}</h2><div class="tl">${(s.itens||[]).map(i=>`<div><em>${f(i.quando)}</em><span>${f(i.texto)}</span></div>`).join('')}</div>${s.forte?`<p class="bd forte">${f(s.forte)}</p>`:''}${s.fonte?`<p class="src">${f(s.fonte)}</p>`:''}</div></div>`,
+ perguntas:s=>`<div class="s dark">${barra(s)}<h2 class="hd">${f(s.titulo)}</h2><ol class="ql">${(s.itens||[]).map(i=>`<li>${f(i)}</li>`).join('')}</ol><div class="salve"><span class="pill">SALVE ESTE SLIDE</span>${s.ponte?`<span class="ponte">${f(s.ponte)}</span>`:''}</div></div>`,
+ opiniao:s=>`<div class="s light">${barra(s)}<h2 class="hd">${f(s.titulo)}</h2><p class="read">${f(s.citacao)}</p>${ph(s)}${fim(s)}</div>`,
+ cta:s=>`<div class="s full cta">${bg(s)}<div class="shade"></div>${barra(s)}<div class="mid">${s.etiqueta?`<div class="pill">${f(s.etiqueta)}</div>`:''}<h2 class="cap">${f(s.titulo)}</h2>${s.subtitulo?`<p class="quote">${f(s.subtitulo)}</p>`:''}<div class="brand"><img src="${CONFIG.logo}" alt="Logo"><span>${esc(CONFIG.arroba)}</span></div>${s.credito?`<p class="cred">${esc(s.credito)}</p>`:''}</div></div>`,
+ oferta:s=>`<div class="s light oferta">${barra(s)}<h2 class="hd" style="color:#111">${f(s.titulo)}</h2>${s.subtitulo?`<p class="bd">${f(s.subtitulo)}</p>`:''}<ul class="gl">${(s.itens||[]).map(i=>`<li><b>${f(i.termo)}</b><span>${f(i.texto)}</span></li>`).join('')}</ul>${s.alerta?`<p class="alert">${f(s.alerta)}</p>`:''}<div class="card"><img src="${CONFIG.logo}" alt="Logo"><div><b>${esc(s.cartaoNome||CONFIG.marca)}</b><span>${esc(s.cartaoTexto||'')}</span></div></div><p class="chamada">${f(s.chamada)}</p></div>`
+};
+const rail=document.getElementById('rail');
+document.getElementById('titulo').textContent='Template Ubatubareage 1 · '+CONFIG.nomeDoPost;
+rail.innerHTML=SLIDES.map((s,i)=>`<div class="slot"><div class="tools"><span>${i+1} · ${esc(s.tipo)}</span><button class="btn" data-i="${i}">Baixar PNG</button></div><div class="slide" id="slide${i+1}">${(L[s.tipo]||(()=>`<div class="s dark"><p class="bd">Tipo desconhecido: ${esc(s.tipo)}</p></div>`))(s)}</div></div>`).join('');
+
+function checar(){document.querySelectorAll('.slide').forEach(sl=>{sl.classList.remove('estourou');sl.querySelector('.aviso')?.remove();const s=sl.querySelector('.s');const ph=s.querySelector('.ph');const over=s.scrollHeight>s.clientHeight+2||(ph&&ph.getBoundingClientRect().height<ph.parentElement.getBoundingClientRect().width*0.2);if(over){sl.classList.add('estourou');const a=document.createElement('div');a.className='aviso';a.textContent='TEXTO LONGO DEMAIS';sl.appendChild(a)}})}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(checar,300));
+
+async function png(i){const node=document.getElementById('slide'+(i+1));const av=node.querySelector('.aviso');if(av)av.style.display='none';node.classList.remove('estourou');
+ const url=await htmlToImage.toPng(node,{pixelRatio:1,canvasWidth:1080,canvasHeight:1440,cacheBust:true});if(av)av.style.display='';checar();return url}
+rail.addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;b.textContent='Gerando…';const url=await png(i);const a=document.createElement('a');a.href=url;a.download=(i+1)+'.png';a.click();b.textContent='Baixar PNG'});
+document.getElementById('zip').addEventListener('click',async e=>{const b=e.currentTarget;const zip=new JSZip();for(let i=0;i<SLIDES.length;i++){b.textContent=`Gerando ${i+1}/${SLIDES.length}…`;const url=await png(i);zip.file((i+1)+'.png',url.split(',')[1],{base64:true})}
+ const blob=await zip.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(CONFIG.nomeDoPost||'carrossel').normalize('NFD').replace(/[^\w\s-]/g,'').trim()+'.zip';a.click();b.textContent='Baixar todos (.zip)'});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</body></html>
